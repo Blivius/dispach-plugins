@@ -1,0 +1,16 @@
+{
+  "name": "dispach-plugins",
+  "description": "The official Dispach plugin: skills for setting up, running and calling Dispach agents.",
+  "owner": {
+    "name": "Blivius",
+    "url": "https://blivius.com"
+  },
+  "plugins": [
+    {
+      "name": "dispach",
+      "source": "./",
+      "description": "Set up, configure, run and call Dispach agents: install, init, channels (Telegram, WhatsApp, Slack, Teams), tools and policy, schedules, the HTTP API, debugging, and steering Codex from a chat.",
+      "category": "development"
+    }
+  ]
+}

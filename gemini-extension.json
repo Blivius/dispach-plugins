@@ -1,0 +1,5 @@
+{
+  "name": "dispach",
+  "version": "0.1.0",
+  "description": "Set up, configure, run and call Dispach agents: install, init, channels (Telegram, WhatsApp, Slack, Teams), tools and policy, schedules, the HTTP API, debugging, and steering Codex from a chat."
+}
