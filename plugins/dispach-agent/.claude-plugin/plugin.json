@@ -1,7 +1,7 @@
 {
   "name": "dispach-agent",
   "displayName": "Dispach agent connector",
-  "version": "0.3.1",
+  "version": "0.3.2",
   "description": "Connect your coding agent to one of your running Dispach agents over MCP: ask it things, read its turns, decide its approvals, and notify or ask you in your chat (notify_owner, ask_owner).",
   "author": {
     "name": "Blivius",
