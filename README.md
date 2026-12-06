@@ -41,9 +41,38 @@ The repository root is the plugin, so every platform reads the same `skills/` fo
 
 ## Privacy
 
-The `dispach` plugin is Markdown: it collects nothing and sends nothing anywhere. Docs links carry
-`?ref=plugin` so the docs site can count visits that came from it. The optional `dispach-agent`
-connector talks only to the Dispach server you point it at ([its README](plugins/dispach-agent/README.md#privacy)).
+- **What it collects:** nothing. The `dispach` plugin is Markdown: instructions your coding agent
+  reads. It has no code that runs, no server, and no analytics, and it never asks for or reads a
+  secret; the skills tell the agent to leave `.env` files to you.
+- **Who receives data:** no one, from the plugin. The commands the skills suggest run on your machine
+  and talk only to what you configure (your Dispach agent, your model provider, your chat apps).
+  The optional `dispach-agent` connector talks only to the Dispach server you point it at
+  ([its README](plugins/dispach-agent/README.md#privacy)).
+- **Links:** docs links carry `?ref=plugin`, so the docs site can count visits that came from the
+  plugin. The parameter carries nothing about you.
+- **Retention:** the plugin keeps nothing, so there is nothing to retain or delete.
+- **Your controls:** uninstall the plugin at any time; nothing stays behind. Questions:
+  hello@blivius.com or [an issue](https://github.com/blivius/dispach-plugins/issues).
+
+## Terms
+
+These terms cover the Dispach plugin and the `dispach-agent` connector in this repository.
+
+- **License.** The plugin is open source under the Apache-2.0 license below. You may use, copy,
+  change and share it under that license.
+- **As is.** It is provided as is, without warranty of any kind, as the license says. Blivius is not
+  liable for losses arising from its use, to the extent the law allows.
+- **What it does.** The skills are instructions for your coding agent. Your agent decides what to
+  run, on your machine and under your permissions, and you remain responsible for reviewing the
+  commands it runs, the agents you create and the data you give them.
+- **Other services.** Dispach itself is governed by its own Apache-2.0 license. The model providers,
+  chat apps and other services you connect an agent to are governed by their own terms.
+- **No affiliation.** Naming OpenAI, Anthropic, Google, Codex, Claude Code, Antigravity, Gemini CLI,
+  Telegram, WhatsApp, Slack or Microsoft Teams does not mean they endorse this plugin.
+- **Changes.** These terms may change; the repository's history shows every change and when it was
+  made.
+
+Questions: hello@blivius.com.
 
 ## License
 
