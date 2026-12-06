@@ -8,6 +8,8 @@ check() { got=$(find "$2" -name SKILL.md -path '*dispach-*' | sed 's|/SKILL.md||
 
 claude plugin marketplace add /repo >/dev/null && claude plugin install dispach@dispach-plugins >/dev/null
 check "Claude Code" ~/.claude/plugins
+claude plugin install dispach-agent@dispach-plugins >/dev/null
+claude plugin details dispach-agent@dispach-plugins | grep -q "MCP servers (1)" && echo "ok   Claude Code connector" || { echo "FAIL Claude Code connector"; exit 1; }
 codex plugin marketplace add /repo >/dev/null && codex plugin add dispach@dispach-plugins >/dev/null
 check "Codex" ~/.codex/plugins
 echo y | gemini extensions install /repo --consent >/dev/null 2>&1

@@ -13,12 +13,12 @@ for f in skills/*/SKILL.md; do
 done
 echo "frontmatter ok"
 
-for f in .claude-plugin/*.json .codex-plugin/plugin.json .antigravity-plugin/plugin.json .agents/plugins/marketplace.json gemini-extension.json; do
+for f in .claude-plugin/*.json .codex-plugin/plugin.json .antigravity-plugin/plugin.json .agents/plugins/marketplace.json gemini-extension.json plugins/*/.*-plugin/plugin.json plugins/*/mcp_config.json; do
   node -e 'JSON.parse(require("fs").readFileSync(process.argv[1]))' "$f"
 done
-v=$(node -p 'new Set([".claude-plugin/plugin.json",".codex-plugin/plugin.json",".antigravity-plugin/plugin.json","gemini-extension.json"].map(f=>require("./"+f).version)).size')
+v=$(node -p 'new Set([".claude-plugin/plugin.json",".codex-plugin/plugin.json",".antigravity-plugin/plugin.json","gemini-extension.json","plugins/dispach-agent/.claude-plugin/plugin.json","plugins/dispach-agent/.antigravity-plugin/plugin.json"].map(f=>require("./"+f).version)).size')
 [ "$v" = 1 ] || { echo "manifests disagree on version"; exit 1; }
 echo "manifests ok"
 
-if command -v claude >/dev/null; then claude plugin validate .; fi
-if command -v agy >/dev/null; then agy plugin validate . --strict; fi
+if command -v claude >/dev/null; then claude plugin validate . && claude plugin validate plugins/dispach-agent; fi
+if command -v agy >/dev/null; then agy plugin validate . --strict && agy plugin validate plugins/dispach-agent; fi

@@ -29,14 +29,23 @@ going further. Any other status means the route exists.
 
 ## Connect Codex to an agent
 
-In `~/.codex/config.toml` (check `codex mcp --help` for the current syntax):
+<!-- check -->
+```bash
+codex mcp add dispach --url http://127.0.0.1:7420/v1/agents/<agent-id>/mcp \
+  --bearer-token-env-var DISPACH_TOKEN
+```
+
+For headless `codex exec` runs, Codex refuses a non-read-only MCP tool under
+`approval_policy = "never"` unless the server allows it. Add this under `[mcp_servers.dispach]` in
+`~/.codex/config.toml`:
 
 ```toml
-[mcp_servers.dispach]
-url = "http://127.0.0.1:7420/v1/agents/<agent-id>/mcp"
-bearer_token_env_var = "DISPACH_TOKEN"
-default_tools_approval_mode = "approve"   # needed for headless `codex exec` to call non-read-only tools
+default_tools_approval_mode = "approve"
 ```
+
+Claude Code and Antigravity can use the `dispach-agent` plugin from the same marketplace instead, which
+asks for the URL and token when it is installed. Gemini CLI takes the server under `mcpServers` in its
+settings (`httpUrl` plus an `Authorization` header).
 
 `DISPACH_TOKEN` holds the server token or, better, a key from
 `dispach credential create --label codex --agents <agent-id> --can read,chat`.

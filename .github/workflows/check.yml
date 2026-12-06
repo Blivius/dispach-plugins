@@ -1,0 +1,42 @@
+name: check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: "17 3 * * *" # daily: a new dispach release can make a skill stale with no commit here
+  workflow_dispatch:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 26
+      - run: npm install --global @anthropic-ai/claude-code
+      - run: sh scripts/validate.sh
+
+  # Freshness layer 3: every command marked <!-- check --> in a skill, and the generated CLI
+  # reference, against the dispach release on npm.
+  drift:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 26
+      - run: npm install --global dispach@latest
+      - run: node scripts/cli.mjs drift
+
+  install:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - run: docker build -t dispach-plugins-test test
+      - run: docker run --rm -v "$PWD":/src:ro dispach-plugins-test

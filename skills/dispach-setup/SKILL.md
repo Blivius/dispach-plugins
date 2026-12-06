@@ -8,6 +8,8 @@ description: Install Dispach and create a working agent from the command line: i
 Dispach is an open-source agent runtime. An agent is a directory holding `agent.yaml` (the manifest),
 a `.env` beside it (secrets only), and a `workspace/`. The `dispach` command creates, validates and
 serves agents. Its own help is the source of truth for flags; this skill gives the order of steps.
+`references/cli.md` beside this file is every command's `--help`, generated from the release the
+plugin was checked against; the installed binary's `--help` wins if they differ.
 
 ## 1. Install
 
