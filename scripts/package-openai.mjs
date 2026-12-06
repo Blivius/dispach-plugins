@@ -44,6 +44,8 @@ const manifest = {
                 logo: "./assets/icon.png",
             },
             onboardingSkill: "./skills/dispach-setup/SKILL.md",
+            // The skills run the `dispach` CLI, so they need a local machine: listed as Desktop only.
+            requires_local_executor: true,
         },
     },
 }
