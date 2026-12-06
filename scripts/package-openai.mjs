@@ -34,8 +34,8 @@ const manifest = {
                 capabilities: [],
                 websiteURL: "https://dispach.blivius.com",
                 supportURL: "https://github.com/blivius/dispach-plugins/issues",
-                privacyPolicyURL: "https://github.com/blivius/dispach-plugins#privacy",
-                termsOfServiceURL: "https://github.com/blivius/dispach-plugins#terms",
+                privacyPolicyURL: "https://dispach.blivius.com/privacy",
+                termsOfServiceURL: "https://dispach.blivius.com/terms",
                 defaultPrompt: [
                     "Set up a Dispach agent that answers on Telegram with deepseek-v4-flash",
                     "Call my Dispach agent from this app and stream the reply",
