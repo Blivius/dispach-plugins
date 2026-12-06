@@ -11,6 +11,12 @@
       "source": "./",
       "description": "Set up, configure, run and call Dispach agents: install, init, channels (Telegram, WhatsApp, Slack, Teams), tools and policy, schedules, the HTTP API, debugging, and steering Codex from a chat.",
       "category": "development"
+    },
+    {
+      "name": "dispach-agent",
+      "source": "./plugins/dispach-agent",
+      "description": "Connect your coding agent to one of your running Dispach agents over MCP: ask it things, read its turns, decide its approvals, and notify or ask you in your chat (notify_owner, ask_owner).",
+      "category": "development"
     }
   ]
 }

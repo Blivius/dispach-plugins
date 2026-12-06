@@ -37,7 +37,13 @@ No MCP server, hooks, or binaries are installed: the plugin is Markdown only.
 
 The repository root is the plugin, so every platform reads the same `skills/` folder:
 `.claude-plugin/` (Claude plugin and marketplace), `.codex-plugin/` and `.agents/plugins/` (Codex),
-`.antigravity-plugin/` (Antigravity), `gemini-extension.json` (Gemini CLI). `scripts/validate.sh` runs every installed validator.
+`.antigravity-plugin/` (Antigravity), `gemini-extension.json` (Gemini CLI). The connector lives in `plugins/dispach-agent/`. `scripts/validate.sh` runs every installed validator.
+
+## Privacy
+
+The `dispach` plugin is Markdown: it collects nothing and sends nothing anywhere. Docs links carry
+`?ref=plugin` so the docs site can count visits that came from it. The optional `dispach-agent`
+connector talks only to the Dispach server you point it at ([its README](plugins/dispach-agent/README.md#privacy)).
 
 ## License
 

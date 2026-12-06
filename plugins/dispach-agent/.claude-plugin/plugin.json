@@ -1,0 +1,52 @@
+{
+  "name": "dispach-agent",
+  "displayName": "Dispach agent connector",
+  "version": "0.3.1",
+  "description": "Connect your coding agent to one of your running Dispach agents over MCP: ask it things, read its turns, decide its approvals, and notify or ask you in your chat (notify_owner, ask_owner).",
+  "author": {
+    "name": "Blivius",
+    "url": "https://blivius.com"
+  },
+  "homepage": "https://dispach.blivius.com",
+  "repository": "https://github.com/blivius/dispach-plugins",
+  "license": "Apache-2.0",
+  "keywords": [
+    "dispach",
+    "mcp",
+    "agents",
+    "telegram",
+    "whatsapp"
+  ],
+  "icon": "assets/icon.png",
+  "userConfig": {
+    "server": {
+      "type": "string",
+      "title": "Dispach server",
+      "description": "Where `dispach serve` listens, without /v1.",
+      "default": "http://127.0.0.1:7420"
+    },
+    "agent_id": {
+      "type": "string",
+      "title": "Agent id",
+      "description": "The agent to connect to: the `id` in its agent.yaml.",
+      "required": true
+    },
+    "token": {
+      "type": "string",
+      "title": "Token",
+      "description": "The server token, or a key from `dispach credential create --agents <id> --can read,chat`.",
+      "required": true,
+      "sensitive": true
+    }
+  },
+  "mcpServers": {
+    "dispach": {
+      "type": "http",
+      "url": "${user_config.server}/v1/agents/${user_config.agent_id}/mcp",
+      "headers": {
+        "Authorization": "Bearer ${user_config.token}"
+      }
+    }
+  },
+  "privacyPolicyUrl": "https://github.com/blivius/dispach-plugins/blob/main/plugins/dispach-agent/README.md#privacy"
+}

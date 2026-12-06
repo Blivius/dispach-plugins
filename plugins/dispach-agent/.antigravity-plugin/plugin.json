@@ -1,0 +1,21 @@
+{
+  "name": "dispach-agent",
+  "displayName": "Dispach agent connector",
+  "version": "0.3.1",
+  "description": "Connect your coding agent to one of your running Dispach agents over MCP: ask it things, read its turns, decide its approvals, and notify or ask you in your chat (notify_owner, ask_owner).",
+  "author": {
+    "name": "Blivius",
+    "url": "https://blivius.com"
+  },
+  "homepage": "https://dispach.blivius.com",
+  "repository": "https://github.com/blivius/dispach-plugins",
+  "license": "Apache-2.0",
+  "keywords": [
+    "dispach",
+    "mcp",
+    "agents",
+    "telegram",
+    "whatsapp"
+  ],
+  "logo": "assets/icon.png"
+}

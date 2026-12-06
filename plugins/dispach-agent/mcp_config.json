@@ -1,0 +1,22 @@
+{
+  "mcpServers": {
+    "dispach": {
+      "url": "${DISPACH_MCP_URL}",
+      "headers": {
+        "Authorization": "Bearer ${DISPACH_MCP_TOKEN}"
+      },
+      "variables": [
+        {
+          "name": "DISPACH_MCP_URL",
+          "title": "Agent MCP URL",
+          "description": "http://127.0.0.1:7420/v1/agents/<agent-id>/mcp"
+        },
+        {
+          "name": "DISPACH_MCP_TOKEN",
+          "title": "Token",
+          "description": "The server token, or a key from `dispach credential create --agents <id> --can read,chat`."
+        }
+      ]
+    }
+  }
+}

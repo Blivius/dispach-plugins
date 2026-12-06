@@ -1,11 +1,19 @@
 {
   "name": "dispach-plugins",
-  "interface": { "displayName": "Dispach" },
+  "interface": {
+    "displayName": "Dispach"
+  },
   "plugins": [
     {
       "name": "dispach",
-      "source": { "source": "local", "path": "./" },
-      "policy": { "installation": "AVAILABLE", "authentication": "ON_INSTALL" },
+      "source": {
+        "source": "local",
+        "path": "./"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
       "category": "Developer Tools"
     }
   ]
