@@ -1,7 +1,10 @@
 #!/usr/bin/env node
-// The OpenAI Plugin directory takes a skills-only ZIP: a portable `plugin.json` at the root with the
-// listing under `extensions.com.openai`, plus `skills/` and the icon. Built, not committed, so the
-// repo root keeps no second manifest for Codex to prefer over `.codex-plugin/`.
+// The OpenAI Plugin directory package: a portable `plugin.json` at the root with the listing under
+// `extensions.com.openai`, `skills/`, the icon, and `mcp.json` declaring `dispach mcp` as a stdio
+// server. The directory refuses skills-only plugins (2026-12-06), so the MCP server is part of every
+// build. A command server needs an OpenAI representative to approve it; a URL one cannot fit, since
+// the agent runs on the user's own machine. Built, not committed, so the repo root keeps no second
+// manifest for Codex to prefer over `.codex-plugin/`.
 //   node scripts/package-openai.mjs   → dist/dispach-openai-<version>.zip
 import { execFileSync } from "node:child_process"
 import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs"
@@ -29,7 +32,7 @@ const manifest = {
                 displayName: "Dispach",
                 shortDescription: "Set up and run Dispach agents",
                 longDescription:
-                    "Teaches ChatGPT and Codex to set up, run and call Dispach agents. Dispach is an open-source agent runtime your product calls over HTTP; its agents also live on Telegram, WhatsApp, Slack and Teams, use tools, remember, and run on a schedule.\n\nSeven skills: install and create an agent without prompts, connect chat channels and control who may message it, give it tools and a command policy, schedule work, call it from your app over the HTTP API or the TypeScript client, debug it from its status, logs and turn records, and steer Codex from your phone.\n\nThe skills never pin a version or copy a flag list: they send the agent to `dispach <command> --help`, which is always current. Markdown only: no MCP server, no hooks, nothing installed.",
+                    "Teaches ChatGPT and Codex to set up, run and call Dispach agents. Dispach is an open-source agent runtime your product calls over HTTP; its agents also live on Telegram, WhatsApp, Slack and Teams, use tools, remember, and run on a schedule.\n\nSeven skills: install and create an agent without prompts, connect chat channels and control who may message it, give it tools and a command policy, schedule work, call it from your app over the HTTP API or the TypeScript client, debug it from its status, logs and turn records, and steer Codex from your phone.\n\nThe skills never pin a version or copy a flag list: they send the agent to `dispach <command> --help`, which is always current. It also brings the `dispach mcp` server, which connects ChatGPT to your own Dispach agent on this machine: ask it something, read its turns, and decide its approvals. It needs an agent served locally and finds that agent's token on the machine, so the plugin holds no secret. No hooks, nothing installed.",
                 category: "Developer Tools",
                 capabilities: [],
                 websiteURL: "https://dispach.blivius.com",
@@ -56,6 +59,13 @@ for (const [key, max] of Object.entries(limits)) {
 }
 if (manifest.description.length > 1024) throw new Error("description over 1,024 characters")
 writeFileSync(`${out}/plugin.json`, `${JSON.stringify(manifest, null, 2)}\n`)
+// The portable format declares MCP servers only here, never in `plugin.json`. `dispach mcp` relays to
+// the agent served on this machine, so the plugin carries no URL and no token.
+const mcp = {
+    $schema: "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+    mcpServers: { dispach: { type: "stdio", command: "dispach", args: ["mcp"] } },
+}
+writeFileSync(`${out}/mcp.json`, `${JSON.stringify(mcp, null, 2)}\n`)
 const zip = `dist/dispach-openai-${base.version}.zip`
 execFileSync("zip", ["-qrX", `../${zip.slice(5)}`, "."], { cwd: out })
 console.log(zip)
