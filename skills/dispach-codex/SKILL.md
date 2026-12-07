@@ -1,6 +1,6 @@
 ---
 name: dispach-codex
-description: Steer OpenAI Codex from Telegram or WhatsApp through a Dispach agent, and let Codex (or Claude Code, or any MCP client) ask the owner a question or notify them in their chat via the agent's MCP endpoint (ask_owner, notify_owner). Use when someone wants to run coding agents from their phone, get notified when Codex finishes, or connect Codex to a Dispach agent over MCP.
+description: "Steer OpenAI Codex from Telegram or WhatsApp through a Dispach agent, and let Codex (or Claude Code, or any MCP client) ask the owner a question or notify them in their chat via the agent's MCP endpoint (ask_owner, notify_owner). Use when someone wants to run coding agents from their phone, get notified when Codex finishes, or connect Codex to a Dispach agent over MCP."
 ---
 
 # Codex from a chat, through Dispach

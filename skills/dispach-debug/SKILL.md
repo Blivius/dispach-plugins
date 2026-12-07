@@ -1,6 +1,6 @@
 ---
 name: dispach-debug
-description: Diagnose a Dispach agent that will not start, does not answer, errors, or behaves unexpectedly: status, validate, logs, sessions and turn records, and reading error hints. Use when a Dispach agent is broken, silent, slow, or an error code appears.
+description: "Diagnose a Dispach agent that will not start, does not answer, errors, or behaves unexpectedly: status, validate, logs, sessions and turn records, and reading error hints. Use when a Dispach agent is broken, silent, slow, or an error code appears."
 ---
 
 # Debugging a Dispach agent

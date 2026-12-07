@@ -1,6 +1,6 @@
 ---
 name: dispach-tools
-description: Give a Dispach agent tools and decide what it may run: shell and files (system provider), web search, remote MCP servers, Composio, pinning, and tools.policy allow/deny rules. Use when adding a tool or MCP server to a Dispach agent, restricting commands, or a tool is missing or refused.
+description: "Give a Dispach agent tools and decide what it may run: shell and files (system provider), web search, remote MCP servers, Composio, pinning, and tools.policy allow/deny rules. Use when adding a tool or MCP server to a Dispach agent, restricting commands, or a tool is missing or refused."
 ---
 
 # Tools and policy

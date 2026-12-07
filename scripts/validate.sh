@@ -10,6 +10,9 @@ for f in skills/*/SKILL.md; do
   keys=$(awk 'NR==1 && $0!="---"{exit 1} NR>1 && $0=="---"{exit} NR>1{sub(/:.*/,""); print}' "$f" | sort | tr '\n' ' ')
   [ "$keys" = "description name " ] || { echo "$f: frontmatter must be exactly name and description (has: $keys)"; exit 1; }
   grep -q "^name: $dir\$" "$f" || { echo "$f: name must be $dir"; exit 1; }
+  # Quoted, because a bare ": " in it is a nested mapping to a strict YAML parser: the skills CLI then
+  # skips the skill with only a warning, and `npx skills add` installed three skills of seven.
+  grep -q '^description: ".*"$' "$f" || { echo "$f: description must be double-quoted"; exit 1; }
 done
 echo "frontmatter ok"
 

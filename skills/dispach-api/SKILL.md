@@ -1,6 +1,6 @@
 ---
 name: dispach-api
-description: Call a Dispach agent from your own application over its HTTP API or the TypeScript client: send a message, stream the reply, reattach after a disconnect, stop a turn, handle approvals, and mint scoped keys. Use when integrating a Dispach agent into a product, backend or script.
+description: "Call a Dispach agent from your own application over its HTTP API or the TypeScript client: send a message, stream the reply, reattach after a disconnect, stop a turn, handle approvals, and mint scoped keys. Use when integrating a Dispach agent into a product, backend or script."
 ---
 
 # Calling a Dispach agent from your app

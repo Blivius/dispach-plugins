@@ -1,6 +1,6 @@
 ---
 name: dispach-channels
-description: Put a Dispach agent on Telegram, WhatsApp, Slack or Microsoft Teams, control who may message it with allowFrom, and find the address a reply or schedule is sent to. Use when connecting a Dispach agent to a chat app, pairing WhatsApp, allowing a user, or when a bot does not answer.
+description: "Put a Dispach agent on Telegram, WhatsApp, Slack or Microsoft Teams, control who may message it with allowFrom, and find the address a reply or schedule is sent to. Use when connecting a Dispach agent to a chat app, pairing WhatsApp, allowing a user, or when a bot does not answer."
 ---
 
 # Channels: where a Dispach agent is reachable

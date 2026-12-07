@@ -1,6 +1,6 @@
 ---
 name: dispach-schedules
-description: Make a Dispach agent do something on a schedule (cron, every N minutes, or once at a time) and deliver the result to a chat. Use when someone wants a daily brief, a recurring check, a reminder, or asks why a scheduled message never arrived.
+description: "Make a Dispach agent do something on a schedule (cron, every N minutes, or once at a time) and deliver the result to a chat. Use when someone wants a daily brief, a recurring check, a reminder, or asks why a scheduled message never arrived."
 ---
 
 # Schedules

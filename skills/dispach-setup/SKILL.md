@@ -1,6 +1,6 @@
 ---
 name: dispach-setup
-description: Install Dispach and create a working agent from the command line: install the binary, run `dispach init` non-interactively, fill in secrets, validate, and start it serving. Use when someone wants to set up, create, install or start a Dispach agent, or pick its model.
+description: "Install Dispach and create a working agent from the command line: install the binary, run `dispach init` non-interactively, fill in secrets, validate, and start it serving. Use when someone wants to set up, create, install or start a Dispach agent, or pick its model."
 ---
 
 # Set up a Dispach agent

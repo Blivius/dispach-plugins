@@ -14,5 +14,7 @@ codex plugin marketplace add /repo >/dev/null && codex plugin add dispach@dispac
 check "Codex" ~/.codex/plugins
 echo y | gemini extensions install /repo --consent >/dev/null 2>&1
 check "Gemini CLI" ~/.gemini/extensions/dispach
-n=$(npx -y skills add /repo --list 2>&1 | grep -oE 'dispach-[a-z]+' | sort -u | wc -l)
-[ "$n" -eq 7 ] && echo "ok   skills.sh" || { echo "FAIL skills.sh: $n skills"; exit 1; }
+# Install, never `--list`: a skill the CLI cannot parse is skipped with a warning that names it, so
+# counting names in the output counted the skipped ones too.
+mkdir /skills && (cd /skills && npx -y skills add /repo --all -y >/dev/null 2>&1)
+check "skills.sh" /skills/.agents/skills
