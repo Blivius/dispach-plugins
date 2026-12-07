@@ -23,15 +23,28 @@ The skills never pin a Dispach version or copy a flag list: they send the agent 
 
 ## Install
 
-| Agent | Command |
-| --- | --- |
-| Claude Code | `/plugin marketplace add blivius/dispach-plugins` then `/plugin install dispach@dispach-plugins` |
-| Codex | `codex plugin marketplace add blivius/dispach-plugins` then install `dispach` from `/plugins` |
-| Antigravity | `agy plugin install https://github.com/blivius/dispach-plugins` |
-| Gemini CLI | `gemini extensions install https://github.com/blivius/dispach-plugins` |
-| Any agent (skills.sh) | `npx skills add blivius/dispach-plugins` |
+| Agent | Install | Update |
+| --- | --- | --- |
+| Claude Code | `claude plugin marketplace add blivius/dispach-plugins`, then `claude plugin install dispach@dispach-plugins` | `claude plugin update dispach@dispach-plugins` |
+| Codex | `codex plugin marketplace add blivius/dispach-plugins`, then `codex plugin add dispach@dispach-plugins` | `codex plugin marketplace upgrade dispach-plugins`, then the same `add` |
+| Gemini CLI | `gemini extensions install https://github.com/blivius/dispach-plugins` | `gemini extensions update dispach` |
+| Antigravity | `agy plugin install https://github.com/blivius/dispach-plugins` | the same `install` |
+| Any agent ([skills.sh](https://skills.sh)) | `npx skills add blivius/dispach-plugins` | `npx skills update` |
 
-No MCP server, hooks, or binaries are installed: the plugin is Markdown only.
+Inside Claude Code the same commands work as `/plugin marketplace add …` and `/plugin install …`.
+One skill only: `npx skills add blivius/dispach-plugins --skill dispach-channels`. Without installing:
+`npx skills use blivius/dispach-plugins@dispach-setup` prints the skill as a prompt for any agent.
+
+No MCP server, hooks, or binaries are installed: the plugin is Markdown only. To give a coding agent
+tools on your running agent, see [Coding agents: plugin and MCP](https://dispach.blivius.com/docs/runtime/guides/coding-agents?ref=plugin).
+
+## Help
+
+- **A skill gave wrong steps, or an install failed:** [open an issue here](https://github.com/blivius/dispach-plugins/issues)
+  with your coding agent, the command and what it printed.
+- **Dispach itself misbehaves:** [blivius/dispach issues](https://github.com/blivius/dispach/issues).
+- **How something works:** the [docs](https://dispach.blivius.com/docs/runtime?ref=plugin).
+- **Anything else:** hello@blivius.com.
 
 ## Layout
 
