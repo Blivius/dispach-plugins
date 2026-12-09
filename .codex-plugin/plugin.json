@@ -1,7 +1,7 @@
 {
   "name": "dispach",
   "displayName": "Dispach",
-  "version": "0.3.2",
+  "version": "0.4.3",
   "description": "Set up, configure, run and call Dispach agents: install, init, channels (Telegram, WhatsApp, Slack, Teams), tools and policy, schedules, the HTTP API, debugging, and steering Codex from a chat.",
   "author": {
     "name": "Blivius",
